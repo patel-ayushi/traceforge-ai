@@ -1,26 +1,27 @@
-> **Outdated.** This describes an earlier version of TraceForge AI. See [the integration report](TraceForge-Forge-Integration-Report.md) and [the judge guide](TraceForge-Judge-Installation-Guide.md).
+# Demo video script
 
-# Demo video script (target 4:30, hard limit under 5:00)
+Target 3:50. The contest limit is 5:00. Record the production app in Jira, the one without the "Dev" label.
 
-Record on a Jira test site with TraceForge installed. If AI is unavailable on the site, say so: the chip in the top bar will read "Deterministic engine". Times are cumulative.
+**The one idea to land:** other tools turn a PRD into tickets. TraceForge AI does the senior or staff engineer's work in between.
 
-| Time | Screen | Narration |
+| Time | Show | Say |
 |---|---|---|
-| 0:00–0:20 | Landing page | "Every requirement, every decision, every ticket — connected. TraceForge AI turns a PRD into a reviewed system design and a Jira engineering plan whose completeness is actually audited." |
-| 0:20–0:40 | Click **Use sample → Relay**; studio opens | "This is an original PRD for a nationwide chat platform. In a few seconds we have a 32-section design, built from 43 cited requirements." |
-| 0:40–1:05 | Left panel **Reqs**, then **Issues** | "Every requirement cites the paragraph it came from and says where it came from: PRD, inferred or assumed. TraceForge also found a contradiction — two-year retention versus unlimited history — and that daily active users are missing, so it made those assumptions explicit." |
-| 1:05–1:20 | Section 7 capacity, Assumptions tab | "Low, base and high scenarios drive the capacity model: a design peak of 8,333 messages per second. Change an assumption in chat and everything downstream recalculates." |
-| 1:20–1:50 | Chat: *"Why did you choose a queue instead of Kafka?"* | "Questions never change the design. The answer comes from the scores TraceForge computed — Service Bus 82.8, Kafka 71.2 — with the criteria table. Still version 1." |
-| 1:50–2:25 | Chat: *"Add a requirement that members can replay message history"* | "A change applies immediately as version 2. Replay is now mandatory, so the messaging decision moves to Event Hubs with its Kafka API, and the 20 affected sections are highlighted. I can undo, compare or restore any version." Click **Compare** briefly. |
-| 2:25–2:55 | **Review & approve** modal, then **Approve** | "One approval. First the summary: decisions, cost range, plan size, open issues, risks, and what TraceForge detected in this Jira project — hierarchy, required fields, my permissions. No level above Epic here, so the initiative is a clearly labelled linked container, not a fake parent." Click approve. |
-| 2:55–3:20 | Publish progress → open a Jira issue | "The design is frozen and fingerprinted, the PDF generated, and the plan published with my own permissions — idempotently, so retries never duplicate. Each work item has acceptance criteria, estimates and a traceability panel back to requirements and decisions." |
-| 3:20–3:45 | **Coverage** tab | "Coverage is measured against an obligation inventory built independently of the backlog, and only acceptance criteria count as evidence. The first pass covered about 91%; the auditor added corrective items to reach 100% of TraceForge's inventory — not a guarantee of completeness." |
-| 3:45–4:15 | **Run controlled gap test** → **Generate corrective item** | "Let's prove it. Remove the work behind a critical obligation — backlog and dead-letter alerts. Coverage drops and the gap is visible. Generate the corrective item, and exactly one new Jira issue is created; coverage recalculates." |
-| 4:15–4:30 | **Traceability graph**, Rovo chat (if available) | "Click a requirement to follow it to decisions, obligations and Jira work — or ask the TraceForge Architect Rovo agent why any ticket exists." |
-| 4:30–4:40 | Landing honesty panel | "TraceForge AI. Every requirement, every decision, every ticket — connected." |
+| 0:00–0:35 | Landing page, top section | "Writing tickets from a PRD is the easy part. The hard part comes before that. A senior or staff engineer has to work out the system design, defend every decision, and give the engineering manager a plan that traces back to the requirements. Most PRD tools skip that work and go straight to tickets. TraceForge AI takes it on, inside Jira. The engineer reviews and approves." |
+| 0:35–0:55 | Click **Orderly: e-commerce order management**. The design opens | "This is Orderly, an order management system. TraceForge generated this design earlier from a PRD, because a new design takes about seven minutes. It has 36 requirements, 18 components and 8 architecture decisions." |
+| 0:55–1:20 | Section 4 **Functional Requirements**, then section 6 **Assumptions and Constraints** | "First it does what a good staff engineer does: it reads carefully. All 36 requirements point back to the PRD. Where the PRD is silent, such as the size of an order record, TraceForge labels its assumption." |
+| 1:20–1:45 | Section 8 **High-Level Architecture**. Open the diagram and zoom | "Then it designs the system. This is not a template. The PRD asks for strong consistency, AWS and a budget of 18,000 dollars a month, and the architecture follows from that." |
+| 1:45–2:15 | Type **Why PostgreSQL?** in the AI Architect and send. Cut the wait if needed | "In a design review, someone always asks why. So ask. The answer uses this project's own requirements and trade-offs. A question never changes the design." |
+| 2:15–2:35 | Click **Show changes** in the yellow bar | "A change request does. Here we asked for better performance. TraceForge created version 2 and shows exactly what changed: 8 components and 3 decisions. Version 1 is still there." |
+| 2:35–3:10 | **Engineering plan**. Expand an epic, a story and its subtasks. Point at the yellow warning and click **Show** | "Next, the engineering plan: 5 epics, 21 stories and tasks, and 84 subtasks, with estimates and dependencies. And this is the part I care about most. TraceForge checks the plan against the requirements, and tells us 19 must-have items still need work. A ticket generator would have handed you this list and called it done." |
+| 3:10–3:35 | Jira space **TF**. Open the epic **TF-1** and show its child items and attachments | "Once the engineer approves, the plan goes to Jira. This is a small test plan we published: an epic, a story, a task, a bug and a subtask, with the PRD and the design PDF attached. Publishing uses your own Jira permissions, and the same plan is never published twice." |
+| 3:35–3:50 | Landing page | "TraceForge AI. From PRD to Jira, with the engineering in between. Built on Forge by Ayushi and Rachit Patel." |
 
-**Recording notes**
+## Recording notes
 
-- Use a fresh test project, so the issue keys start low.
-- Read the figures from the screen during recording rather than from this script. They are deterministic for the sample, but re-check them if the engine changes.
-- Do not claim AI behaviour the recording does not show.
+- Open the Orderly example once before recording, so the screens load quickly.
+- Practise the "Why PostgreSQL?" question once. The answer is written live, so its wording changes.
+- Do not select **Publish** with the Orderly plan. It would create 111 or 112 work items.
+- In TF, stay on TF-1. The link between TF-2 and TF-3 points the wrong way; it was made before a fix.
+- If a number on the screen differs from this script, read the one on the screen.
+- Say that Orderly was generated earlier. Do not present it as live.
+- Upload to YouTube as **Public**, not Unlisted.

@@ -218,16 +218,16 @@ function Home({ health, onOpen }: { health: Health | null; onOpen: (id: string) 
   return (
     <div className="landing">
       <section className="hero">
-        <div className="tagline">{HOSTED ? 'AI System Architect for Jira' : 'AI System Architect · local'}</div>
-        <h1>Upload a PRD. Get a project-specific system design you can question, change and approve.</h1>
-        <p>A principal-architect AI (GroqCloud · GPT-OSS-120B) analyses your requirements, makes and explains engineering decisions, writes a 36-section design document with diagrams, and revises it with you in conversation. Every change is saved as a new version; earlier versions stay in history for comparison.</p>
+        <div className="tagline">{HOSTED ? 'The staff engineer’s work, from PRD to Jira' : 'The staff engineer’s work, from PRD to plan · local'}</div>
+        <h1>Other tools turn a PRD into tickets. TraceForge AI does the engineering in between.</h1>
+        <p>Before a team can build, a senior or staff engineer has to turn the PRD into a system design, defend every decision, and give the engineering manager a plan that traces back to the requirements. TraceForge AI takes on that work: it designs the system, explains its trade-offs, checks the plan for missing requirements{HOSTED ? ' and publishes it to Jira' : ''}. You review and approve each step.</p>
         <div className="flow">
           {[
-            ['Upload', 'PDF, DOCX, Markdown or text', 'parsed locally'],
-            ['Analyse', 'Cited requirements and labelled assumptions', 'Requirements Analyst'],
-            ['Design', 'Components, ADRs, diagrams, 36 sections', 'Principal Architect'],
-            ['Collaborate', 'Ask why, explore what-ifs, request changes', 'Studio Agent'],
-            HOSTED ? ['Publish', 'Approved plan to Jira work items', 'with your confirmation'] : ['Approve', 'Immutable snapshot and polished PDF', 'no external actions'],
+            ['Understand', 'Requirements cited to the PRD, gaps and assumptions labelled', 'before designing'],
+            ['Design', 'Architecture, decisions, diagrams, 36 sections', 'specific to your PRD'],
+            ['Defend', 'Ask why, explore what-ifs, request changes', 'every change is a new version'],
+            ['Plan', 'Epics, stories and tasks traced to requirements', 'missing coverage is shown'],
+            HOSTED ? ['Hand over', 'Approved plan published as linked Jira work items', 'with your confirmation'] : ['Hand over', 'Approved design and plan, ready to share', 'no external actions'],
           ].map(([b, s, i]) => (
             <div className="flow-step" key={b}><b>{b}</b><span>{s}</span><br /><i>{i}</i></div>
           ))}
