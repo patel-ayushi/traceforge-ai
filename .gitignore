@@ -1,0 +1,10 @@
+node_modules/
+static/ui/node_modules/
+static/ui/dist/
+static/ui/dist-preview/
+.DS_Store
+*.log
+.secrets/
+.data/
+static/ui/dist-local/
+.data-demo/

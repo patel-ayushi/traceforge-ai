@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": false,
+    "types": [],
+    "baseUrl": ".",
+    "paths": {
+      "@core/*": [
+        "../../src/core/*"
+      ],
+      "@app/*": [
+        "../../src/app/*"
+      ],
+      "@samples/*": [
+        "../../samples/*"
+      ],
+      "@agent/*": [
+        "../../src/agent/*"
+      ],
+      "@publish/*": [
+        "../../src/publish/*"
+      ],
+      "@diagram/*": [
+        "../../src/diagram/*"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "../../src/core",
+    "../../src/app",
+    "../../src/agent",
+    "../../src/diagram",
+    "../../src/publish"
+  ],
+  "exclude": [
+    "../../src/agent/groq.ts"
+  ]
+}

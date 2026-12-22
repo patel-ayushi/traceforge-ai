@@ -1,0 +1,46 @@
+modules:
+  jira:globalPage:
+    - key: traceforge-ai-page
+      resource: main
+      resolver:
+        function: resolver
+      title: TraceForge AI
+      layout: blank
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: job-worker
+      handler: index.consumer
+      timeoutSeconds: 900
+  consumer:
+    - key: traceforge-jobs-consumer
+      queue: traceforge-jobs
+      function: job-worker
+  objectStore:
+    - key: traceforge-files
+      storageClass: standard
+resources:
+  - key: main
+    path: static/ui/dist
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/ffc88dfd-8287-4949-a05e-5287e9af6932
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+    - read:board-scope:jira-software
+    - read:project:jira
+    - read:issue:jira-software
+    - write:issue:jira-software
+    - read:issue-details:jira
+  external:
+    fetch:
+      backend:
+        - address: api.groq.com
+          inScopeEUD: true
+  content:
+    styles:
+      - unsafe-inline

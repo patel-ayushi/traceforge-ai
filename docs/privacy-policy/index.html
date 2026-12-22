@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TraceForge AI privacy policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171513);--ink:light-dark(#141210,#f1ede7);--soft:light-dark(#57514a,#b9b1a6);--line:light-dark(#141210,#8a8177);--hair:light-dark(#d8d3cb,#3a352f);--accent:light-dark(#b3311a,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:0 auto;padding:clamp(32px,6vw,72px) 20px}
+h1{font-size:clamp(34px,6vw,48px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.25;margin:44px 0 10px}
+p,ul{max-width:68ch;margin:0 0 14px}
+ul{padding-left:22px}li{margin-bottom:8px}
+.date{color:var(--soft)}
+.lead{font-size:20px;line-height:1.5;margin-top:22px}
+a{color:var(--accent);text-underline-offset:3px}
+table{width:100%;border-collapse:collapse;margin:28px 0 8px;border-top:3px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--hair)}
+th{width:34%;font-weight:700}
+@media(max-width:520px){th,td{display:block;width:auto;padding-right:0}th{border:0;padding-bottom:0}td{padding-top:4px}}
+</style>
+</head>
+<body>
+<main>
+<h1>TraceForge AI privacy policy</h1>
+<p class="date">Effective 22 December 2026</p>
+<p class="lead">TraceForge AI is an app for Jira Cloud. It turns a product requirements document into a system design, an engineering plan and Jira work items. This policy explains what happens to your data when you use it.</p>
+
+<table>
+<tr><th scope="row">Where your data is stored</th><td>In Atlassian’s own app storage, separately for each Jira site</td></tr>
+<tr><th scope="row">Who else receives it</th><td>GroqCloud, the AI provider, receives document text and your questions when you use an AI feature</td></tr>
+<tr><th scope="row">Selling, advertising, tracking</th><td>None</td></tr>
+<tr><th scope="row">How to delete it</th><td>A site admin uninstalls the app</td></tr>
+</table>
+
+<h2>What the app stores</h2>
+<ul>
+<li><strong>Your content:</strong> the documents you upload, the designs, engineering plans and conversations made from them, and their earlier versions.</li>
+<li><strong>Your Atlassian account ID:</strong> an identifier that shows which user owns a project. The app does not store your name, email address or profile picture from Atlassian.</li>
+<li><strong>Publishing records:</strong> the Jira project you chose, the keys of the work items that were created, and the project settings needed to create them.</li>
+<li><strong>Usage counts:</strong> the number of AI requests and tokens used, to stay within limits.</li>
+</ul>
+<p>Display choices, such as the light or dark theme, may be kept in your own browser.</p>
+<p>Your documents may themselves contain personal data, for example names. Please remove personal or confidential information that the app does not need before you upload a document.</p>
+
+<h2>What is sent to the AI provider</h2>
+<p>AI features run on GroqCloud, operated by Groq. When you generate or change a design or plan, or ask a question, the app sends the relevant text of your document, your message, and the related parts of the design or plan. It does not send your Atlassian account ID, and it does not send existing Jira work items.</p>
+<p>Groq states that it does not keep the content of these requests by default. It may log content for up to 30 days to investigate reliability problems or abuse, and it always collects usage metadata without content. Details are in <a href="https://console.groq.com/docs/your-data">Groq’s description of its data handling</a>. Groq may process data in a different country from yours, including the United States.</p>
+<p>If you do not want content sent to Groq, do not use the AI features. Opening the finished example and publishing it to Jira does not use AI.</p>
+
+<h2>What the app does in Jira</h2>
+<p>The app works with your own Jira permissions. It reads projects, work types, fields and permissions to prepare a preview. After you confirm, it creates work items, links and attachments in the project you chose. Those items then belong to your Jira site, and anyone with access to that project can see them.</p>
+
+<h2>Who can see your projects</h2>
+<p>Inside the app, only the user who created a project can open it. Technical logs contain event names, internal identifiers, counts and error details. They are not intended to contain the text of your documents.</p>
+
+<h2>How long data is kept and how to delete it</h2>
+<ul>
+<li>Data stays in the app’s storage for as long as the app is installed.</li>
+<li>The app does not yet have a button to delete a single project. To delete all data that the app stores, a site admin uninstalls it. Atlassian then deletes the stored data after its retention period, which is currently 28 days.</li>
+<li>Work items and attachments that you published to Jira are not removed by uninstalling. Delete them in Jira.</li>
+</ul>
+
+<h2>Security</h2>
+<p>The app runs on Atlassian Forge. Data is sent to Groq over an encrypted connection, only from the app’s backend. The app’s credential for Groq is stored encrypted and is never sent to your browser.</p>
+
+<h2>Your rights</h2>
+<p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal data, or to object to its use. To make a request or ask a question, use the support contact shown on the app’s installation page.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the new version is published on this page with a new effective date.</p>
+</main>
+</body>
+</html>

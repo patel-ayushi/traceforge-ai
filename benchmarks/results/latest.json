@@ -1,0 +1,368 @@
+{
+  "generatedAt": "2026-12-17T09:23:56.041Z",
+  "engine": "deterministic (no LLM)",
+  "samples": {
+    "relay": {
+      "prd": "Relay — Nationwide Real-Time Chat Platform",
+      "requirements": 43,
+      "obligations": 166,
+      "applicable": 166,
+      "workItems": 214,
+      "coverageFirstPass": 91,
+      "coverageAfterRefinement": 100,
+      "inventory": {
+        "checklistSize": 76,
+        "found": 71,
+        "recall": 93.4,
+        "missing": [
+          "Feature flags for risky functionality",
+          "API versioning and deprecation policy",
+          "Accessibility testing (WCAG)",
+          "Mobile app release pipeline (store submission)",
+          "Backward-compatible client protocol versioning"
+        ],
+        "obligationsMatchingChecklist": 67.5
+      },
+      "ablation": [
+        {
+          "experiment": "remove monitoring & observability",
+          "substitutes": [
+            "Replication lag alert below 50% of RPO ← “Cross-region replication to Central US with lag monitoring”"
+          ],
+          "removedItems": 12,
+          "trulyUncovered": 13,
+          "flagged": 12,
+          "recall": 92.3,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 92.8,
+          "criticalGapsAfter": 2
+        },
+        {
+          "experiment": "remove security & compliance",
+          "substitutes": [
+            "Security testing: DAST and penetration test before launch ← “Automated security tests in pipeline”",
+            "Personal data classified and masked in logs and non-production ← “Structured logging with correlation IDs and PII redaction”"
+          ],
+          "removedItems": 14,
+          "trulyUncovered": 13,
+          "flagged": 11,
+          "recall": 84.6,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 93.4,
+          "criticalGapsAfter": 5
+        },
+        {
+          "experiment": "remove reliability & DR",
+          "substitutes": [
+            "Timeouts and bounded retries on all outbound calls ← “Integrate Apple Push Notification service with timeouts, retries and circuit breaker”",
+            "Circuit breakers on external dependencies ← “Integrate Apple Push Notification service with timeouts, retries and circuit breaker”",
+            "Zone redundancy for compute and data tiers verified ← “Provision Azure Cosmos DB (NoSQL API) with high availability and continuous backup”",
+            "Graceful degradation when dependencies fail ← “Integrate Apple Push Notification service with timeouts, retries and circuit breaker”"
+          ],
+          "removedItems": 9,
+          "trulyUncovered": 11,
+          "flagged": 7,
+          "recall": 63.6,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 95.8,
+          "criticalGapsAfter": 4
+        },
+        {
+          "experiment": "remove incident & operations",
+          "substitutes": [],
+          "removedItems": 8,
+          "trulyUncovered": 9,
+          "flagged": 9,
+          "recall": 100,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 94.6,
+          "criticalGapsAfter": 3
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 1)",
+          "substitutes": [
+            "Timeouts and bounded retries on all outbound calls ← “Integrate Apple Push Notification service with timeouts, retries and circuit breaker”",
+            "Circuit breakers on external dependencies ← “Integrate Apple Push Notification service with timeouts, retries and circuit breaker”"
+          ],
+          "removedItems": 26,
+          "trulyUncovered": 22,
+          "flagged": 20,
+          "recall": 90.9,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 88,
+          "criticalGapsAfter": 3
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 2)",
+          "substitutes": [
+            "Provision the Central US standby region with replicated data services ← “Cross-region replication to Central US with lag monitoring”",
+            "Conversations & Membership module: unit and integration tests ← “Conversations & Membership: automated test suite”",
+            "Messaging module: unit and integration tests ← “Messaging: automated test suite”",
+            "Trust & Safety Moderation module: unit and integration tests ← “Trust & Safety Moderation: automated test suite”",
+            "Retention & Purge Job: unit and integration tests ← “Retention & Purge Job: automated test suite”",
+            "Zone redundancy for compute and data tiers verified ← “Provision Azure Cosmos DB (NoSQL API) with high availability and continuous backup”",
+            "End-to-end tests of critical journeys in staging ← “End-to-end tests of critical journeys”",
+            "Automated security tests in the pipeline ← “Automated security tests in pipeline”"
+          ],
+          "removedItems": 37,
+          "trulyUncovered": 33,
+          "flagged": 25,
+          "recall": 75.8,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 84.9,
+          "criticalGapsAfter": 5
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 3)",
+          "substitutes": [
+            "Provision the Central US standby region with replicated data services ← “Cross-region replication to Central US with lag monitoring”",
+            "Trust & Safety Moderation module: unit and integration tests ← “Trust & Safety Moderation: automated test suite”",
+            "Retention and purge (730 days) with deletion audit ← “Provision Azure Blob Storage buckets with lifecycle and immutability”",
+            "Business metrics emitted and dashboarded ← “Service and business dashboards in Grafana”"
+          ],
+          "removedItems": 21,
+          "trulyUncovered": 21,
+          "flagged": 17,
+          "recall": 81,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 89.8,
+          "criticalGapsAfter": 3
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 4)",
+          "substitutes": [
+            "Media & Attachments module: unit and integration tests ← “Media & Attachments: automated test suite”",
+            "Local setup instructions validated by a new engineer ← “Developer environment: one-command local start”"
+          ],
+          "removedItems": 29,
+          "trulyUncovered": 26,
+          "flagged": 24,
+          "recall": 92.3,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 85.5,
+          "criticalGapsAfter": 6
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 5)",
+          "substitutes": [
+            "Trust & Safety Moderation module: unit and integration tests ← “Trust & Safety Moderation: automated test suite”"
+          ],
+          "removedItems": 20,
+          "trulyUncovered": 15,
+          "flagged": 14,
+          "recall": 93.3,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 91.6,
+          "criticalGapsAfter": 1
+        }
+      ],
+      "mutation": {
+        "obligationsTested": 56,
+        "detected": 48,
+        "detectionRate": 85.7
+      },
+      "robustness": {
+        "falseGapsWithNeutralTitles": 0,
+        "of": 166,
+        "coverageWithNeutralTitles": 100
+      }
+    },
+    "orderly": {
+      "prd": "Orderly — E-commerce Order Management System",
+      "requirements": 42,
+      "obligations": 175,
+      "applicable": 173,
+      "workItems": 224,
+      "coverageFirstPass": 91.3,
+      "coverageAfterRefinement": 100,
+      "inventory": {
+        "checklistSize": 78,
+        "found": 75,
+        "recall": 96.2,
+        "missing": [
+          "Feature flags for risky functionality",
+          "API versioning and deprecation policy",
+          "Accessibility testing (WCAG)"
+        ],
+        "obligationsMatchingChecklist": 68.6
+      },
+      "ablation": [
+        {
+          "experiment": "remove monitoring & observability",
+          "substitutes": [
+            "Replication lag alert below 50% of RPO ← “Cross-region replication to us-west-2 with lag monitoring”"
+          ],
+          "removedItems": 12,
+          "trulyUncovered": 13,
+          "flagged": 12,
+          "recall": 92.3,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 93.1,
+          "criticalGapsAfter": 2
+        },
+        {
+          "experiment": "remove security & compliance",
+          "substitutes": [
+            "Security testing: DAST and penetration test before launch ← “Automated security tests in pipeline”",
+            "Personal data classified and masked in logs and non-production ← “Structured logging with correlation IDs and PII redaction”"
+          ],
+          "removedItems": 14,
+          "trulyUncovered": 13,
+          "flagged": 11,
+          "recall": 84.6,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 93.6,
+          "criticalGapsAfter": 6
+        },
+        {
+          "experiment": "remove reliability & DR",
+          "substitutes": [
+            "Timeouts and bounded retries on all outbound calls ← “Integrate Stripe with timeouts, retries and circuit breaker”",
+            "Circuit breakers on external dependencies ← “Integrate Stripe with timeouts, retries and circuit breaker”",
+            "Zone redundancy for compute and data tiers verified ← “Provision Amazon Aurora PostgreSQL with high availability and continuous backup”",
+            "Graceful degradation when dependencies fail ← “Integrate Stripe with timeouts, retries and circuit breaker”"
+          ],
+          "removedItems": 9,
+          "trulyUncovered": 11,
+          "flagged": 7,
+          "recall": 63.6,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 96,
+          "criticalGapsAfter": 4
+        },
+        {
+          "experiment": "remove incident & operations",
+          "substitutes": [],
+          "removedItems": 9,
+          "trulyUncovered": 10,
+          "flagged": 10,
+          "recall": 100,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 94.2,
+          "criticalGapsAfter": 3
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 1)",
+          "substitutes": [
+            "Returns & Refunds module: unit and integration tests ← “Returns & Refunds: automated test suite”",
+            "Cross-region replication to us-west-2 with lag monitoring ← “Replication lag alerting”",
+            "Personal data classified and masked in logs and non-production ← “Structured logging with correlation IDs and PII redaction”"
+          ],
+          "removedItems": 29,
+          "trulyUncovered": 22,
+          "flagged": 19,
+          "recall": 86.4,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 89,
+          "criticalGapsAfter": 2
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 2)",
+          "substitutes": [
+            "Checkout module: unit and integration tests ← “Checkout: automated test suite”",
+            "Business metrics emitted and dashboarded ← “Service and business dashboards in Grafana”",
+            "Personal data classified and masked in logs and non-production ← “Structured logging with correlation IDs and PII redaction”"
+          ],
+          "removedItems": 28,
+          "trulyUncovered": 23,
+          "flagged": 20,
+          "recall": 87,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 88.4,
+          "criticalGapsAfter": 8
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 3)",
+          "substitutes": [
+            "Retention & Purge Job: unit and integration tests ← “Retention & Purge Job: automated test suite”",
+            "Contract tests for APIs and events ← “Integrate Stripe with timeouts, retries and circuit breaker”",
+            "End-to-end tests of critical journeys in staging ← “End-to-end tests of critical journeys”",
+            "Automated security tests in the pipeline ← “Automated security tests in pipeline”"
+          ],
+          "removedItems": 27,
+          "trulyUncovered": 24,
+          "flagged": 20,
+          "recall": 83.3,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 88.4,
+          "criticalGapsAfter": 3
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 4)",
+          "substitutes": [
+            "Retention & Purge Job: unit and integration tests ← “Retention & Purge Job: automated test suite”",
+            "Automated security tests in the pipeline ← “Automated security tests in pipeline”"
+          ],
+          "removedItems": 23,
+          "trulyUncovered": 24,
+          "flagged": 22,
+          "recall": 91.7,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 87.3,
+          "criticalGapsAfter": 4
+        },
+        {
+          "experiment": "remove random 15% of tasks/stories (seed 5)",
+          "substitutes": [
+            "Order Lifecycle module: unit and integration tests ← “Order Lifecycle: automated test suite”",
+            "End-to-end tests of critical journeys in staging ← “End-to-end tests of critical journeys”",
+            "Automated security tests in the pipeline ← “Automated security tests in pipeline”"
+          ],
+          "removedItems": 20,
+          "trulyUncovered": 21,
+          "flagged": 18,
+          "recall": 85.7,
+          "precision": 100,
+          "strictPrecision": 100,
+          "coverageBefore": 100,
+          "coverageAfter": 89.6,
+          "criticalGapsAfter": 3
+        }
+      ],
+      "mutation": {
+        "obligationsTested": 58,
+        "detected": 47,
+        "detectionRate": 81
+      },
+      "robustness": {
+        "falseGapsWithNeutralTitles": 0,
+        "of": 173,
+        "coverageWithNeutralTitles": 100
+      }
+    }
+  }
+}

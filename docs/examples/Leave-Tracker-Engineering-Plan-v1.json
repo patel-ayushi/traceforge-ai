@@ -1,0 +1,2694 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "traceforge.engineering-plan",
+  "projectId": "prj_demo_abd87900",
+  "planId": "plan_5bb99417e36b4983",
+  "planVersion": 1,
+  "status": "draft",
+  "createdAt": "2026-12-21T11:13:43.150Z",
+  "generatedBy": {
+    "provider": "Offline mock (no inference)",
+    "model": "mock-planner",
+    "mode": "mock"
+  },
+  "source": {
+    "product": "Leave Tracker",
+    "designVersion": 1,
+    "designApprovedAt": "2026-12-21T11:13:43.135Z",
+    "designFingerprint": "8f42285071018fcde2d07a30721de1849912f192f7908e4b1a332fc0af408e24",
+    "prd": {
+      "title": "Leave Tracker",
+      "fileName": "synthetic-prd.md"
+    },
+    "approvedDesignPdf": "Leave-Tracker-system-design-v1-approved.pdf",
+    "engineeringPlanFile": "Leave-Tracker-Engineering-Plan-v1.json"
+  },
+  "hierarchy": {
+    "levels": [
+      "initiative",
+      "epic",
+      "story | task | bug",
+      "subtask"
+    ],
+    "jiraIssueTypes": {
+      "initiative": "Initiative",
+      "epic": "Epic",
+      "story": "Story",
+      "task": "Task",
+      "bug": "Bug",
+      "subtask": "Sub-task"
+    },
+    "referenceNote": "References such as TASK-001 are stable local identifiers, not Jira issue keys. Each item's uuid is its immutable identity for mapping to Jira issues when the plan is published."
+  },
+  "assumptions": {
+    "team": [
+      {
+        "role": "Backend Engineer",
+        "count": 2
+      },
+      {
+        "role": "Frontend Engineer",
+        "count": 1
+      },
+      {
+        "role": "DevOps Engineer",
+        "count": 1
+      },
+      {
+        "role": "SRE",
+        "count": 1
+      },
+      {
+        "role": "QA Engineer",
+        "count": 1
+      },
+      {
+        "role": "Tech Lead",
+        "count": 1
+      }
+    ],
+    "sprintWeeks": 2,
+    "hoursPerDay": 6,
+    "utilization": 0.8,
+    "startDate": null,
+    "velocity": null,
+    "experience": "Experienced engineers using AI-assisted development tools.",
+    "tooling": [],
+    "notes": [
+      "Default team composition derived from the approved architecture; ask the AI Architect to change it.",
+      "Capacity = engineers × working days × focused hours per day × utilization."
+    ],
+    "source": "default"
+  },
+  "initiative": {
+    "ref": "INIT-001",
+    "uuid": "1c62e63f-9116-4886-8406-f51a122da1e2",
+    "type": "initiative",
+    "parentRef": null,
+    "title": "Leave Tracker — build and launch",
+    "description": "Deliver the approved system design to production with verified operational readiness, traceable to the approved requirements and decisions. Scope covers environments, delivery automation, product capabilities, data, observability, security, quality validation and production operations. Scope: Environments and delivery automation; Product capabilities; Operational readiness.",
+    "expectedOutcome": "Launch the product on the approved architecture with verified readiness.",
+    "acceptanceCriteria": [
+      "Production release completed",
+      "SLOs monitored with alerting",
+      "Runbooks handed over"
+    ],
+    "implementationNotes": null,
+    "priority": "highest",
+    "role": "Tech Lead",
+    "domain": null,
+    "storyPoints": null,
+    "estimate": null,
+    "rollup": {
+      "storyPoints": 104,
+      "hoursLow": 288,
+      "hoursHigh": 478,
+      "countedFrom": "children"
+    },
+    "externalWait": null,
+    "sprint": 1,
+    "sprintEnd": 5,
+    "labels": [],
+    "trace": {
+      "requirements": [],
+      "decisions": [
+        "ADR-001",
+        "ADR-002"
+      ],
+      "components": [],
+      "constraints": [
+        "PREF-001",
+        "PREF-002",
+        "PREF-003"
+      ],
+      "basis": "architecture"
+    },
+    "bugEvidence": null,
+    "origin": "ai",
+    "createdInVersion": 1,
+    "updatedInVersion": 1,
+    "children": [
+      {
+        "ref": "EPIC-001",
+        "uuid": "9f84353b-9e78-4ab7-942d-686f47534564",
+        "type": "epic",
+        "parentRef": "INIT-001",
+        "title": "Provision Microsoft Azure environments",
+        "description": "Delivers provision microsoft azure environments for the approved architecture, scoped to the components and requirements cited. Work is sized for the default team and sequenced by its dependencies.",
+        "expectedOutcome": "Provision Microsoft Azure environments is complete and verified in staging.",
+        "acceptanceCriteria": [
+          "All child items meet their acceptance criteria",
+          "Evidence is linked from each work item"
+        ],
+        "implementationNotes": null,
+        "priority": "high",
+        "role": "Tech Lead",
+        "domain": "cloud-infrastructure",
+        "storyPoints": null,
+        "estimate": null,
+        "rollup": {
+          "storyPoints": 12,
+          "hoursLow": 36,
+          "hoursHigh": 60,
+          "countedFrom": "children"
+        },
+        "externalWait": null,
+        "sprint": 2,
+        "sprintEnd": 3,
+        "labels": [
+          "cloud-infrastructure"
+        ],
+        "trace": {
+          "requirements": [],
+          "decisions": [
+            "ADR-001",
+            "ADR-002"
+          ],
+          "components": [
+            "CMP-db"
+          ],
+          "constraints": [],
+          "basis": "architecture"
+        },
+        "bugEvidence": null,
+        "origin": "ai",
+        "createdInVersion": 1,
+        "updatedInVersion": 1,
+        "children": [
+          {
+            "ref": "TASK-001",
+            "uuid": "d623a018-ee7e-4274-8a86-23dde7caa725",
+            "type": "task",
+            "parentRef": "EPIC-001",
+            "title": "Provision Microsoft Azure environments and networking",
+            "description": "Provision Microsoft Azure environments and networking for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Provision Microsoft Azure environments and networking is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "highest",
+            "role": "DevOps Engineer",
+            "domain": "cloud-infrastructure",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 16,
+              "hoursHigh": 28,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 16,
+              "hoursHigh": 26,
+              "countedFrom": "children"
+            },
+            "externalWait": null,
+            "sprint": 2,
+            "sprintEnd": 2,
+            "labels": [
+              "cloud-infrastructure"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [
+                "CMP-db"
+              ],
+              "constraints": [],
+              "basis": "architecture"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": [
+              {
+                "ref": "SUB-001",
+                "uuid": "8763f1a7-2f34-4df1-9a36-835c4c7ba5a1",
+                "type": "subtask",
+                "parentRef": "TASK-001",
+                "title": "Create dev, staging and production environments",
+                "description": "Create dev, staging and production environments as part of provision microsoft azure environments and networking.",
+                "expectedOutcome": "",
+                "acceptanceCriteria": [],
+                "implementationNotes": null,
+                "priority": "highest",
+                "role": "DevOps Engineer",
+                "domain": "cloud-infrastructure",
+                "storyPoints": null,
+                "estimate": {
+                  "hoursLow": 8,
+                  "hoursHigh": 12,
+                  "confidence": "medium",
+                  "rationale": "Subtask estimate; rolls up into the parent item."
+                },
+                "rollup": {
+                  "storyPoints": 0,
+                  "hoursLow": 8,
+                  "hoursHigh": 12,
+                  "countedFrom": "own-estimate"
+                },
+                "externalWait": null,
+                "sprint": 2,
+                "sprintEnd": 2,
+                "labels": [],
+                "trace": {
+                  "requirements": [],
+                  "decisions": [],
+                  "components": [
+                    "CMP-db"
+                  ],
+                  "constraints": [],
+                  "basis": "architecture"
+                },
+                "bugEvidence": null,
+                "origin": "ai",
+                "createdInVersion": 1,
+                "updatedInVersion": 1,
+                "children": []
+              },
+              {
+                "ref": "SUB-002",
+                "uuid": "2ebdd704-7fe1-45e5-a852-7f29433ae34f",
+                "type": "subtask",
+                "parentRef": "TASK-001",
+                "title": "Configure private networking and egress rules",
+                "description": "Configure private networking and egress rules as part of provision microsoft azure environments and networking.",
+                "expectedOutcome": "",
+                "acceptanceCriteria": [],
+                "implementationNotes": null,
+                "priority": "highest",
+                "role": "DevOps Engineer",
+                "domain": "cloud-infrastructure",
+                "storyPoints": null,
+                "estimate": {
+                  "hoursLow": 8,
+                  "hoursHigh": 14,
+                  "confidence": "medium",
+                  "rationale": "Subtask estimate; rolls up into the parent item."
+                },
+                "rollup": {
+                  "storyPoints": 0,
+                  "hoursLow": 8,
+                  "hoursHigh": 14,
+                  "countedFrom": "own-estimate"
+                },
+                "externalWait": null,
+                "sprint": 2,
+                "sprintEnd": 2,
+                "labels": [],
+                "trace": {
+                  "requirements": [],
+                  "decisions": [],
+                  "components": [
+                    "CMP-db"
+                  ],
+                  "constraints": [],
+                  "basis": "architecture"
+                },
+                "bugEvidence": null,
+                "origin": "ai",
+                "createdInVersion": 1,
+                "updatedInVersion": 1,
+                "children": []
+              }
+            ]
+          },
+          {
+            "ref": "TASK-002",
+            "uuid": "9ed635c4-f505-47c9-9bd7-10bcd1cfde00",
+            "type": "task",
+            "parentRef": "EPIC-001",
+            "title": "Provision Azure SQL Database with high availability",
+            "description": "Provision Azure SQL Database with high availability for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Provision Azure SQL Database with high availability is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "highest",
+            "role": "DevOps Engineer",
+            "domain": "cloud-infrastructure",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 14,
+              "hoursHigh": 24,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 14,
+              "hoursHigh": 24,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 3,
+            "sprintEnd": 3,
+            "labels": [
+              "cloud-infrastructure"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [
+                "CMP-db"
+              ],
+              "constraints": [],
+              "basis": "architecture"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-003",
+            "uuid": "7c119ed2-bc0a-450e-b20b-2d35560f3478",
+            "type": "task",
+            "parentRef": "EPIC-001",
+            "title": "Configure DNS zones and TLS certificates",
+            "description": "Configure DNS zones and TLS certificates for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Configure DNS zones and TLS certificates is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "DevOps Engineer",
+            "domain": "cloud-infrastructure",
+            "storyPoints": 2,
+            "estimate": {
+              "hoursLow": 6,
+              "hoursHigh": 10,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 2,
+              "hoursLow": 6,
+              "hoursHigh": 10,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": {
+              "days": 5,
+              "reason": "Certificate issuance and domain validation"
+            },
+            "sprint": 3,
+            "sprintEnd": 3,
+            "labels": [
+              "cloud-infrastructure"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [
+                "CMP-db"
+              ],
+              "constraints": [],
+              "basis": "architecture"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          }
+        ]
+      },
+      {
+        "ref": "EPIC-002",
+        "uuid": "e5425bc5-ad94-4d3d-a6cd-89c3c164609e",
+        "type": "epic",
+        "parentRef": "INIT-001",
+        "title": "Automate infrastructure and delivery pipelines",
+        "description": "Delivers automate infrastructure and delivery pipelines for the approved architecture, scoped to the components and requirements cited. Work is sized for the default team and sequenced by its dependencies.",
+        "expectedOutcome": "Automate infrastructure and delivery pipelines is complete and verified in staging.",
+        "acceptanceCriteria": [
+          "All child items meet their acceptance criteria",
+          "Evidence is linked from each work item"
+        ],
+        "implementationNotes": null,
+        "priority": "high",
+        "role": "Tech Lead",
+        "domain": "ci-cd",
+        "storyPoints": null,
+        "estimate": null,
+        "rollup": {
+          "storyPoints": 18,
+          "hoursLow": 52,
+          "hoursHigh": 86,
+          "countedFrom": "children"
+        },
+        "externalWait": null,
+        "sprint": 1,
+        "sprintEnd": 3,
+        "labels": [
+          "ci-cd"
+        ],
+        "trace": {
+          "requirements": [],
+          "decisions": [],
+          "components": [],
+          "constraints": [],
+          "basis": "engineering-practice"
+        },
+        "bugEvidence": null,
+        "origin": "ai",
+        "createdInVersion": 1,
+        "updatedInVersion": 1,
+        "children": [
+          {
+            "ref": "TASK-004",
+            "uuid": "07084746-5d05-4826-a42d-7e3ff3b21c8f",
+            "type": "task",
+            "parentRef": "EPIC-002",
+            "title": "Create Terraform module library and remote state",
+            "description": "Create Terraform module library and remote state for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Create Terraform module library and remote state is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "highest",
+            "role": "DevOps Engineer",
+            "domain": "ci-cd",
+            "storyPoints": 8,
+            "estimate": {
+              "hoursLow": 24,
+              "hoursHigh": 40,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 8,
+              "hoursLow": 24,
+              "hoursHigh": 40,
+              "countedFrom": "children"
+            },
+            "externalWait": null,
+            "sprint": 1,
+            "sprintEnd": 1,
+            "labels": [
+              "ci-cd"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": [
+              {
+                "ref": "SUB-003",
+                "uuid": "47e4e773-0b73-494f-a268-205195d67e81",
+                "type": "subtask",
+                "parentRef": "TASK-004",
+                "title": "Configure remote state with locking",
+                "description": "Configure remote state with locking as part of create terraform module library and remote state.",
+                "expectedOutcome": "",
+                "acceptanceCriteria": [],
+                "implementationNotes": null,
+                "priority": "highest",
+                "role": "DevOps Engineer",
+                "domain": "ci-cd",
+                "storyPoints": null,
+                "estimate": {
+                  "hoursLow": 4,
+                  "hoursHigh": 6,
+                  "confidence": "medium",
+                  "rationale": "Subtask estimate; rolls up into the parent item."
+                },
+                "rollup": {
+                  "storyPoints": 0,
+                  "hoursLow": 4,
+                  "hoursHigh": 6,
+                  "countedFrom": "own-estimate"
+                },
+                "externalWait": null,
+                "sprint": 1,
+                "sprintEnd": 1,
+                "labels": [],
+                "trace": {
+                  "requirements": [],
+                  "decisions": [],
+                  "components": [],
+                  "constraints": [],
+                  "basis": "engineering-practice"
+                },
+                "bugEvidence": null,
+                "origin": "ai",
+                "createdInVersion": 1,
+                "updatedInVersion": 1,
+                "children": []
+              },
+              {
+                "ref": "SUB-004",
+                "uuid": "76ea902f-d379-4ff4-81ed-05af85a9951d",
+                "type": "subtask",
+                "parentRef": "TASK-004",
+                "title": "Write network, compute and database modules",
+                "description": "Write network, compute and database modules as part of create terraform module library and remote state.",
+                "expectedOutcome": "",
+                "acceptanceCriteria": [],
+                "implementationNotes": null,
+                "priority": "highest",
+                "role": "DevOps Engineer",
+                "domain": "ci-cd",
+                "storyPoints": null,
+                "estimate": {
+                  "hoursLow": 16,
+                  "hoursHigh": 28,
+                  "confidence": "medium",
+                  "rationale": "Subtask estimate; rolls up into the parent item."
+                },
+                "rollup": {
+                  "storyPoints": 0,
+                  "hoursLow": 16,
+                  "hoursHigh": 28,
+                  "countedFrom": "own-estimate"
+                },
+                "externalWait": null,
+                "sprint": 1,
+                "sprintEnd": 1,
+                "labels": [],
+                "trace": {
+                  "requirements": [],
+                  "decisions": [],
+                  "components": [],
+                  "constraints": [],
+                  "basis": "engineering-practice"
+                },
+                "bugEvidence": null,
+                "origin": "ai",
+                "createdInVersion": 1,
+                "updatedInVersion": 1,
+                "children": []
+              },
+              {
+                "ref": "SUB-005",
+                "uuid": "428a6fa3-3263-4687-b39c-d7c1266d30fb",
+                "type": "subtask",
+                "parentRef": "TASK-004",
+                "title": "Add nightly drift detection",
+                "description": "Add nightly drift detection as part of create terraform module library and remote state.",
+                "expectedOutcome": "",
+                "acceptanceCriteria": [],
+                "implementationNotes": null,
+                "priority": "highest",
+                "role": "DevOps Engineer",
+                "domain": "ci-cd",
+                "storyPoints": null,
+                "estimate": {
+                  "hoursLow": 4,
+                  "hoursHigh": 6,
+                  "confidence": "medium",
+                  "rationale": "Subtask estimate; rolls up into the parent item."
+                },
+                "rollup": {
+                  "storyPoints": 0,
+                  "hoursLow": 4,
+                  "hoursHigh": 6,
+                  "countedFrom": "own-estimate"
+                },
+                "externalWait": null,
+                "sprint": 1,
+                "sprintEnd": 1,
+                "labels": [],
+                "trace": {
+                  "requirements": [],
+                  "decisions": [],
+                  "components": [],
+                  "constraints": [],
+                  "basis": "engineering-practice"
+                },
+                "bugEvidence": null,
+                "origin": "ai",
+                "createdInVersion": 1,
+                "updatedInVersion": 1,
+                "children": []
+              }
+            ]
+          },
+          {
+            "ref": "TASK-005",
+            "uuid": "08cdf9eb-9902-4525-be8d-a35f230063bd",
+            "type": "task",
+            "parentRef": "EPIC-002",
+            "title": "Build CI pipeline with tests and security scans",
+            "description": "Build CI pipeline with tests and security scans for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Build CI pipeline with tests and security scans is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "DevOps Engineer",
+            "domain": "ci-cd",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 14,
+              "hoursHigh": 24,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 14,
+              "hoursHigh": 24,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 2,
+            "sprintEnd": 2,
+            "labels": [
+              "ci-cd"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-006",
+            "uuid": "20643247-2120-4bb4-94a0-0065f7e22bde",
+            "type": "task",
+            "parentRef": "EPIC-002",
+            "title": "Automate environment promotion and rollback",
+            "description": "Automate environment promotion and rollback for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Automate environment promotion and rollback is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "DevOps Engineer",
+            "domain": "ci-cd",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 14,
+              "hoursHigh": 22,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 14,
+              "hoursHigh": 22,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 3,
+            "sprintEnd": 3,
+            "labels": [
+              "ci-cd"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          }
+        ]
+      },
+      {
+        "ref": "EPIC-003",
+        "uuid": "d4e54834-bae4-480e-9832-92025adc3110",
+        "type": "epic",
+        "parentRef": "INIT-001",
+        "title": "Deliver Leave capability",
+        "description": "Delivers deliver leave capability for the approved architecture, scoped to the components and requirements cited. Work is sized for the default team and sequenced by its dependencies.",
+        "expectedOutcome": "Deliver Leave capability is complete and verified in staging.",
+        "acceptanceCriteria": [
+          "All child items meet their acceptance criteria",
+          "Evidence is linked from each work item"
+        ],
+        "implementationNotes": null,
+        "priority": "high",
+        "role": "Tech Lead",
+        "domain": "software-engineering",
+        "storyPoints": null,
+        "estimate": null,
+        "rollup": {
+          "storyPoints": 18,
+          "hoursLow": 54,
+          "hoursHigh": 92,
+          "countedFrom": "children"
+        },
+        "externalWait": null,
+        "sprint": 3,
+        "sprintEnd": 4,
+        "labels": [
+          "software-engineering"
+        ],
+        "trace": {
+          "requirements": [
+            "FR-001"
+          ],
+          "decisions": [],
+          "components": [
+            "CMP-api"
+          ],
+          "constraints": [],
+          "basis": "requirement"
+        },
+        "bugEvidence": null,
+        "origin": "ai",
+        "createdInVersion": 1,
+        "updatedInVersion": 1,
+        "children": [
+          {
+            "ref": "STORY-001",
+            "uuid": "45932cdd-ee3a-4af7-9d8f-0678f76c2980",
+            "type": "story",
+            "parentRef": "EPIC-003",
+            "title": "Deliver the Leave flow end to end",
+            "description": "Deliver the Leave flow end to end for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Deliver the Leave flow end to end is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "highest",
+            "role": "Backend Engineer",
+            "domain": "software-engineering",
+            "storyPoints": 8,
+            "estimate": {
+              "hoursLow": 30,
+              "hoursHigh": 48,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 8,
+              "hoursLow": 28,
+              "hoursHigh": 46,
+              "countedFrom": "children"
+            },
+            "externalWait": null,
+            "sprint": 3,
+            "sprintEnd": 3,
+            "labels": [
+              "software-engineering"
+            ],
+            "trace": {
+              "requirements": [
+                "FR-001"
+              ],
+              "decisions": [],
+              "components": [
+                "CMP-api"
+              ],
+              "constraints": [],
+              "basis": "requirement"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": [
+              {
+                "ref": "SUB-006",
+                "uuid": "a7331d85-d649-4e92-88ad-df03f72528ad",
+                "type": "subtask",
+                "parentRef": "STORY-001",
+                "title": "Implement Leave API endpoints",
+                "description": "Implement Leave API endpoints as part of deliver the leave flow end to end.",
+                "expectedOutcome": "",
+                "acceptanceCriteria": [],
+                "implementationNotes": null,
+                "priority": "highest",
+                "role": "Backend Engineer",
+                "domain": "software-engineering",
+                "storyPoints": null,
+                "estimate": {
+                  "hoursLow": 10,
+                  "hoursHigh": 16,
+                  "confidence": "medium",
+                  "rationale": "Subtask estimate; rolls up into the parent item."
+                },
+                "rollup": {
+                  "storyPoints": 0,
+                  "hoursLow": 10,
+                  "hoursHigh": 16,
+                  "countedFrom": "own-estimate"
+                },
+                "externalWait": null,
+                "sprint": 3,
+                "sprintEnd": 3,
+                "labels": [],
+                "trace": {
+                  "requirements": [],
+                  "decisions": [],
+                  "components": [
+                    "CMP-api"
+                  ],
+                  "constraints": [],
+                  "basis": "architecture"
+                },
+                "bugEvidence": null,
+                "origin": "ai",
+                "createdInVersion": 1,
+                "updatedInVersion": 1,
+                "children": []
+              },
+              {
+                "ref": "SUB-007",
+                "uuid": "21b5c070-9503-4d8d-bf1a-b1850919f8e5",
+                "type": "subtask",
+                "parentRef": "STORY-001",
+                "title": "Implement business rules and validation",
+                "description": "Implement business rules and validation as part of deliver the leave flow end to end.",
+                "expectedOutcome": "",
+                "acceptanceCriteria": [],
+                "implementationNotes": null,
+                "priority": "highest",
+                "role": "Backend Engineer",
+                "domain": "software-engineering",
+                "storyPoints": null,
+                "estimate": {
+                  "hoursLow": 10,
+                  "hoursHigh": 16,
+                  "confidence": "medium",
+                  "rationale": "Subtask estimate; rolls up into the parent item."
+                },
+                "rollup": {
+                  "storyPoints": 0,
+                  "hoursLow": 10,
+                  "hoursHigh": 16,
+                  "countedFrom": "own-estimate"
+                },
+                "externalWait": null,
+                "sprint": 3,
+                "sprintEnd": 3,
+                "labels": [],
+                "trace": {
+                  "requirements": [],
+                  "decisions": [],
+                  "components": [
+                    "CMP-api"
+                  ],
+                  "constraints": [],
+                  "basis": "architecture"
+                },
+                "bugEvidence": null,
+                "origin": "ai",
+                "createdInVersion": 1,
+                "updatedInVersion": 1,
+                "children": []
+              },
+              {
+                "ref": "SUB-008",
+                "uuid": "f9fb2683-c4c4-4850-bf14-7dd6b8777a39",
+                "type": "subtask",
+                "parentRef": "STORY-001",
+                "title": "Implement persistence and error handling",
+                "description": "Implement persistence and error handling as part of deliver the leave flow end to end.",
+                "expectedOutcome": "",
+                "acceptanceCriteria": [],
+                "implementationNotes": null,
+                "priority": "highest",
+                "role": "Backend Engineer",
+                "domain": "software-engineering",
+                "storyPoints": null,
+                "estimate": {
+                  "hoursLow": 8,
+                  "hoursHigh": 14,
+                  "confidence": "medium",
+                  "rationale": "Subtask estimate; rolls up into the parent item."
+                },
+                "rollup": {
+                  "storyPoints": 0,
+                  "hoursLow": 8,
+                  "hoursHigh": 14,
+                  "countedFrom": "own-estimate"
+                },
+                "externalWait": null,
+                "sprint": 3,
+                "sprintEnd": 3,
+                "labels": [],
+                "trace": {
+                  "requirements": [],
+                  "decisions": [],
+                  "components": [
+                    "CMP-api"
+                  ],
+                  "constraints": [],
+                  "basis": "architecture"
+                },
+                "bugEvidence": null,
+                "origin": "ai",
+                "createdInVersion": 1,
+                "updatedInVersion": 1,
+                "children": []
+              }
+            ]
+          },
+          {
+            "ref": "TASK-007",
+            "uuid": "b093ffc0-dc80-45eb-92eb-ec44880db687",
+            "type": "task",
+            "parentRef": "EPIC-003",
+            "title": "Integrate Leave API with downstream components",
+            "description": "Integrate Leave API with downstream components for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Integrate Leave API with downstream components is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "Backend Engineer",
+            "domain": "software-engineering",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 14,
+              "hoursHigh": 24,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 14,
+              "hoursHigh": 24,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 4,
+            "sprintEnd": 4,
+            "labels": [
+              "software-engineering"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [
+                "CMP-api"
+              ],
+              "constraints": [],
+              "basis": "architecture"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-008",
+            "uuid": "4ae4ae27-4883-4e9b-8d3d-d60883b4b867",
+            "type": "task",
+            "parentRef": "EPIC-003",
+            "title": "Write contract tests for the Leave API",
+            "description": "Write contract tests for the Leave API for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Write contract tests for the Leave API is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "medium",
+            "role": "QA Engineer",
+            "domain": "software-engineering",
+            "storyPoints": 3,
+            "estimate": {
+              "hoursLow": 8,
+              "hoursHigh": 14,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 3,
+              "hoursLow": 8,
+              "hoursHigh": 14,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 4,
+            "sprintEnd": 4,
+            "labels": [
+              "software-engineering"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [
+                "CMP-api"
+              ],
+              "constraints": [],
+              "basis": "architecture"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-009",
+            "uuid": "18a638f3-b762-4594-a2e2-67528533767b",
+            "type": "task",
+            "parentRef": "EPIC-003",
+            "title": "Document the Leave API contract",
+            "description": "Document the Leave API contract for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Document the Leave API contract is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "medium",
+            "role": "Tech Lead",
+            "domain": "software-engineering",
+            "storyPoints": 2,
+            "estimate": {
+              "hoursLow": 4,
+              "hoursHigh": 8,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 2,
+              "hoursLow": 4,
+              "hoursHigh": 8,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 4,
+            "sprintEnd": 4,
+            "labels": [
+              "software-engineering"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [
+                "CMP-api"
+              ],
+              "constraints": [],
+              "basis": "architecture"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          }
+        ]
+      },
+      {
+        "ref": "EPIC-004",
+        "uuid": "34fd77ba-85d1-4db0-80a7-59469d652bf4",
+        "type": "epic",
+        "parentRef": "INIT-001",
+        "title": "Build the Azure SQL Database data layer",
+        "description": "Delivers build the azure sql database data layer for the approved architecture, scoped to the components and requirements cited. Work is sized for the default team and sequenced by its dependencies.",
+        "expectedOutcome": "Build the Azure SQL Database data layer is complete and verified in staging.",
+        "acceptanceCriteria": [
+          "All child items meet their acceptance criteria",
+          "Evidence is linked from each work item"
+        ],
+        "implementationNotes": null,
+        "priority": "high",
+        "role": "Tech Lead",
+        "domain": "data",
+        "storyPoints": null,
+        "estimate": null,
+        "rollup": {
+          "storyPoints": 11,
+          "hoursLow": 30,
+          "hoursHigh": 48,
+          "countedFrom": "children"
+        },
+        "externalWait": null,
+        "sprint": 1,
+        "sprintEnd": 2,
+        "labels": [
+          "data"
+        ],
+        "trace": {
+          "requirements": [],
+          "decisions": [],
+          "components": [
+            "CMP-db"
+          ],
+          "constraints": [],
+          "basis": "architecture"
+        },
+        "bugEvidence": null,
+        "origin": "ai",
+        "createdInVersion": 1,
+        "updatedInVersion": 1,
+        "children": [
+          {
+            "ref": "TASK-010",
+            "uuid": "8145fb56-fa22-4ab6-8a19-ce712b148fbb",
+            "type": "task",
+            "parentRef": "EPIC-004",
+            "title": "Design the schema and automate migrations",
+            "description": "Design the schema and automate migrations for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Design the schema and automate migrations is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "highest",
+            "role": "Backend Engineer",
+            "domain": "data",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 14,
+              "hoursHigh": 22,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 14,
+              "hoursHigh": 22,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 1,
+            "sprintEnd": 1,
+            "labels": [
+              "data"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [
+                "CMP-db"
+              ],
+              "constraints": [],
+              "basis": "architecture"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-011",
+            "uuid": "18539eec-da9c-472c-8185-3c57924f11e7",
+            "type": "task",
+            "parentRef": "EPIC-004",
+            "title": "Validate database backup and restore",
+            "description": "Validate database backup and restore for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Validate database backup and restore is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "SRE",
+            "domain": "data",
+            "storyPoints": 3,
+            "estimate": {
+              "hoursLow": 8,
+              "hoursHigh": 14,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 3,
+              "hoursLow": 8,
+              "hoursHigh": 14,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 1,
+            "sprintEnd": 2,
+            "labels": [
+              "data"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [
+                "CMP-db"
+              ],
+              "constraints": [],
+              "basis": "architecture"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-012",
+            "uuid": "ad8ee202-5446-4c6a-a2c1-eb485b417f10",
+            "type": "task",
+            "parentRef": "EPIC-004",
+            "title": "Tune indexes and connection pooling",
+            "description": "Tune indexes and connection pooling for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Tune indexes and connection pooling is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "medium",
+            "role": "Backend Engineer",
+            "domain": "data",
+            "storyPoints": 3,
+            "estimate": {
+              "hoursLow": 8,
+              "hoursHigh": 12,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 3,
+              "hoursLow": 8,
+              "hoursHigh": 12,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 2,
+            "sprintEnd": 2,
+            "labels": [
+              "data"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [
+                "CMP-db"
+              ],
+              "constraints": [],
+              "basis": "architecture"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          }
+        ]
+      },
+      {
+        "ref": "EPIC-005",
+        "uuid": "3d20bd46-d73e-49f9-b742-cfa542a0ad66",
+        "type": "epic",
+        "parentRef": "INIT-001",
+        "title": "Instrument services and alerting",
+        "description": "Delivers instrument services and alerting for the approved architecture, scoped to the components and requirements cited. Work is sized for the default team and sequenced by its dependencies.",
+        "expectedOutcome": "Instrument services and alerting is complete and verified in staging.",
+        "acceptanceCriteria": [
+          "All child items meet their acceptance criteria",
+          "Evidence is linked from each work item"
+        ],
+        "implementationNotes": null,
+        "priority": "high",
+        "role": "Tech Lead",
+        "domain": "observability",
+        "storyPoints": null,
+        "estimate": null,
+        "rollup": {
+          "storyPoints": 11,
+          "hoursLow": 28,
+          "hoursHigh": 44,
+          "countedFrom": "children"
+        },
+        "externalWait": null,
+        "sprint": 1,
+        "sprintEnd": 3,
+        "labels": [
+          "observability"
+        ],
+        "trace": {
+          "requirements": [],
+          "decisions": [],
+          "components": [],
+          "constraints": [],
+          "basis": "engineering-practice"
+        },
+        "bugEvidence": null,
+        "origin": "ai",
+        "createdInVersion": 1,
+        "updatedInVersion": 1,
+        "children": [
+          {
+            "ref": "TASK-013",
+            "uuid": "770ab2f3-0908-401c-a64b-2c0b1626f9ed",
+            "type": "task",
+            "parentRef": "EPIC-005",
+            "title": "Instrument services with OpenTelemetry tracing",
+            "description": "Instrument services with OpenTelemetry tracing for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Instrument services with OpenTelemetry tracing is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "SRE",
+            "domain": "observability",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 14,
+              "hoursHigh": 22,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 14,
+              "hoursHigh": 22,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 1,
+            "sprintEnd": 1,
+            "labels": [
+              "observability"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-014",
+            "uuid": "476cff3a-2b2d-4ce4-b1e1-af0d4265d8e9",
+            "type": "task",
+            "parentRef": "EPIC-005",
+            "title": "Build service health dashboards",
+            "description": "Build service health dashboards for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Build service health dashboards is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "medium",
+            "role": "SRE",
+            "domain": "observability",
+            "storyPoints": 3,
+            "estimate": {
+              "hoursLow": 8,
+              "hoursHigh": 12,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 3,
+              "hoursLow": 8,
+              "hoursHigh": 12,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 2,
+            "sprintEnd": 2,
+            "labels": [
+              "observability"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-015",
+            "uuid": "b38b5238-36d0-4e50-8fd3-27156d3f3513",
+            "type": "task",
+            "parentRef": "EPIC-005",
+            "title": "Configure latency and error-rate alerts",
+            "description": "Configure latency and error-rate alerts for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Configure latency and error-rate alerts is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "SRE",
+            "domain": "observability",
+            "storyPoints": 3,
+            "estimate": {
+              "hoursLow": 6,
+              "hoursHigh": 10,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 3,
+              "hoursLow": 6,
+              "hoursHigh": 10,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 3,
+            "sprintEnd": 3,
+            "labels": [
+              "observability"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          }
+        ]
+      },
+      {
+        "ref": "EPIC-006",
+        "uuid": "3b3e2387-a0a3-45e9-9ac4-310aa6628375",
+        "type": "epic",
+        "parentRef": "INIT-001",
+        "title": "Secure identities, secrets and network access",
+        "description": "Delivers secure identities, secrets and network access for the approved architecture, scoped to the components and requirements cited. Work is sized for the default team and sequenced by its dependencies.",
+        "expectedOutcome": "Secure identities, secrets and network access is complete and verified in staging.",
+        "acceptanceCriteria": [
+          "All child items meet their acceptance criteria",
+          "Evidence is linked from each work item"
+        ],
+        "implementationNotes": null,
+        "priority": "high",
+        "role": "Tech Lead",
+        "domain": "security",
+        "storyPoints": null,
+        "estimate": null,
+        "rollup": {
+          "storyPoints": 11,
+          "hoursLow": 26,
+          "hoursHigh": 44,
+          "countedFrom": "children"
+        },
+        "externalWait": null,
+        "sprint": 1,
+        "sprintEnd": 2,
+        "labels": [
+          "security"
+        ],
+        "trace": {
+          "requirements": [],
+          "decisions": [],
+          "components": [],
+          "constraints": [],
+          "basis": "engineering-practice"
+        },
+        "bugEvidence": null,
+        "origin": "ai",
+        "createdInVersion": 1,
+        "updatedInVersion": 1,
+        "children": [
+          {
+            "ref": "TASK-016",
+            "uuid": "193aa32d-d6fa-4c21-bd9d-21fa87e4edb7",
+            "type": "task",
+            "parentRef": "EPIC-006",
+            "title": "Configure workload identities and RBAC",
+            "description": "Configure workload identities and RBAC for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Configure workload identities and RBAC is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "highest",
+            "role": "DevOps Engineer",
+            "domain": "security",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 12,
+              "hoursHigh": 20,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 12,
+              "hoursHigh": 20,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 1,
+            "sprintEnd": 1,
+            "labels": [
+              "security"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-017",
+            "uuid": "18fd9ff8-00b4-4bc2-a3cb-33cf06a92fb9",
+            "type": "task",
+            "parentRef": "EPIC-006",
+            "title": "Store application secrets in a managed vault",
+            "description": "Store application secrets in a managed vault for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Store application secrets in a managed vault is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "DevOps Engineer",
+            "domain": "security",
+            "storyPoints": 3,
+            "estimate": {
+              "hoursLow": 6,
+              "hoursHigh": 10,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 3,
+              "hoursLow": 6,
+              "hoursHigh": 10,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 2,
+            "sprintEnd": 2,
+            "labels": [
+              "security"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-018",
+            "uuid": "90d44796-f0b3-4711-91c8-c1e00a67dd62",
+            "type": "task",
+            "parentRef": "EPIC-006",
+            "title": "Run threat modelling and dependency scanning",
+            "description": "Run threat modelling and dependency scanning for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Run threat modelling and dependency scanning is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "Tech Lead",
+            "domain": "security",
+            "storyPoints": 3,
+            "estimate": {
+              "hoursLow": 8,
+              "hoursHigh": 14,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 3,
+              "hoursLow": 8,
+              "hoursHigh": 14,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 1,
+            "sprintEnd": 1,
+            "labels": [
+              "security"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          }
+        ]
+      },
+      {
+        "ref": "EPIC-007",
+        "uuid": "e38795fe-d430-4a43-bece-c30f5ab4be98",
+        "type": "epic",
+        "parentRef": "INIT-001",
+        "title": "Validate performance and resilience",
+        "description": "Delivers validate performance and resilience for the approved architecture, scoped to the components and requirements cited. Work is sized for the default team and sequenced by its dependencies.",
+        "expectedOutcome": "Validate performance and resilience is complete and verified in staging.",
+        "acceptanceCriteria": [
+          "All child items meet their acceptance criteria",
+          "Evidence is linked from each work item"
+        ],
+        "implementationNotes": null,
+        "priority": "high",
+        "role": "Tech Lead",
+        "domain": "quality",
+        "storyPoints": null,
+        "estimate": null,
+        "rollup": {
+          "storyPoints": 15,
+          "hoursLow": 42,
+          "hoursHigh": 70,
+          "countedFrom": "children"
+        },
+        "externalWait": null,
+        "sprint": 1,
+        "sprintEnd": 4,
+        "labels": [
+          "quality"
+        ],
+        "trace": {
+          "requirements": [],
+          "decisions": [],
+          "components": [],
+          "constraints": [],
+          "basis": "engineering-practice"
+        },
+        "bugEvidence": null,
+        "origin": "ai",
+        "createdInVersion": 1,
+        "updatedInVersion": 1,
+        "children": [
+          {
+            "ref": "TASK-019",
+            "uuid": "6fd083b9-2a38-4893-8567-08c6b4420f78",
+            "type": "task",
+            "parentRef": "EPIC-007",
+            "title": "Run load tests at the peak design volume",
+            "description": "Run load tests at the peak design volume for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Run load tests at the peak design volume is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "QA Engineer",
+            "domain": "quality",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 14,
+              "hoursHigh": 24,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 14,
+              "hoursHigh": 24,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 4,
+            "sprintEnd": 4,
+            "labels": [
+              "quality"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-020",
+            "uuid": "b476b2f6-13b7-41d0-84c9-e7ecbda8d80c",
+            "type": "task",
+            "parentRef": "EPIC-007",
+            "title": "Run failure-injection tests for dependencies",
+            "description": "Run failure-injection tests for dependencies for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Run failure-injection tests for dependencies is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "SRE",
+            "domain": "quality",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 12,
+              "hoursHigh": 20,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 12,
+              "hoursHigh": 20,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 1,
+            "sprintEnd": 1,
+            "labels": [
+              "quality"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-021",
+            "uuid": "488d8fbf-3209-464a-9621-a3e70f06a9cd",
+            "type": "task",
+            "parentRef": "EPIC-007",
+            "title": "Automate the end-to-end regression suite",
+            "description": "Automate the end-to-end regression suite for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Automate the end-to-end regression suite is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "medium",
+            "role": "QA Engineer",
+            "domain": "quality",
+            "storyPoints": 5,
+            "estimate": {
+              "hoursLow": 16,
+              "hoursHigh": 26,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 5,
+              "hoursLow": 16,
+              "hoursHigh": 26,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 1,
+            "sprintEnd": 1,
+            "labels": [
+              "quality"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          }
+        ]
+      },
+      {
+        "ref": "EPIC-008",
+        "uuid": "5844a95a-24e1-4eb3-9d2d-62f5b21ef4d1",
+        "type": "epic",
+        "parentRef": "INIT-001",
+        "title": "Prepare production operations and release",
+        "description": "Delivers prepare production operations and release for the approved architecture, scoped to the components and requirements cited. Work is sized for the default team and sequenced by its dependencies.",
+        "expectedOutcome": "Prepare production operations and release is complete and verified in staging.",
+        "acceptanceCriteria": [
+          "All child items meet their acceptance criteria",
+          "Evidence is linked from each work item"
+        ],
+        "implementationNotes": null,
+        "priority": "high",
+        "role": "Tech Lead",
+        "domain": "release",
+        "storyPoints": null,
+        "estimate": null,
+        "rollup": {
+          "storyPoints": 8,
+          "hoursLow": 20,
+          "hoursHigh": 34,
+          "countedFrom": "children"
+        },
+        "externalWait": null,
+        "sprint": 1,
+        "sprintEnd": 5,
+        "labels": [
+          "release"
+        ],
+        "trace": {
+          "requirements": [],
+          "decisions": [],
+          "components": [],
+          "constraints": [],
+          "basis": "engineering-practice"
+        },
+        "bugEvidence": null,
+        "origin": "ai",
+        "createdInVersion": 1,
+        "updatedInVersion": 1,
+        "children": [
+          {
+            "ref": "TASK-022",
+            "uuid": "9d75b8cc-fa51-46c5-be8d-93914924bd0d",
+            "type": "task",
+            "parentRef": "EPIC-008",
+            "title": "Write incident runbooks and escalation policy",
+            "description": "Write incident runbooks and escalation policy for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Write incident runbooks and escalation policy is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "SRE",
+            "domain": "release",
+            "storyPoints": 3,
+            "estimate": {
+              "hoursLow": 8,
+              "hoursHigh": 14,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 3,
+              "hoursLow": 8,
+              "hoursHigh": 14,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 1,
+            "sprintEnd": 1,
+            "labels": [
+              "release"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-023",
+            "uuid": "071a9599-3a57-4b2a-8927-5a139ca22062",
+            "type": "task",
+            "parentRef": "EPIC-008",
+            "title": "Run the operational readiness review",
+            "description": "Run the operational readiness review for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Run the operational readiness review is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "high",
+            "role": "Tech Lead",
+            "domain": "release",
+            "storyPoints": 2,
+            "estimate": {
+              "hoursLow": 4,
+              "hoursHigh": 8,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 2,
+              "hoursLow": 4,
+              "hoursHigh": 8,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 4,
+            "sprintEnd": 4,
+            "labels": [
+              "release"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          },
+          {
+            "ref": "TASK-024",
+            "uuid": "d9a80908-5f60-4ac2-9309-03b64937b6e9",
+            "type": "task",
+            "parentRef": "EPIC-008",
+            "title": "Execute production release and smoke tests",
+            "description": "Execute production release and smoke tests for this project, scoped to the cited components. Includes automated checks and review; excludes work owned by other epics.",
+            "expectedOutcome": "Execute production release and smoke tests is complete and verified in staging.",
+            "acceptanceCriteria": [
+              "The change is deployed to staging through the pipeline",
+              "Automated checks pass and evidence is linked"
+            ],
+            "implementationNotes": null,
+            "priority": "highest",
+            "role": "DevOps Engineer",
+            "domain": "release",
+            "storyPoints": 3,
+            "estimate": {
+              "hoursLow": 8,
+              "hoursHigh": 12,
+              "confidence": "medium",
+              "rationale": "Mock estimate for offline verification."
+            },
+            "rollup": {
+              "storyPoints": 3,
+              "hoursLow": 8,
+              "hoursHigh": 12,
+              "countedFrom": "own-estimate"
+            },
+            "externalWait": null,
+            "sprint": 5,
+            "sprintEnd": 5,
+            "labels": [
+              "release"
+            ],
+            "trace": {
+              "requirements": [],
+              "decisions": [],
+              "components": [],
+              "constraints": [],
+              "basis": "engineering-practice"
+            },
+            "bugEvidence": null,
+            "origin": "ai",
+            "createdInVersion": 1,
+            "updatedInVersion": 1,
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "DEP-001",
+      "type": "blocks",
+      "from": "TASK-001",
+      "to": "TASK-002",
+      "fromUuid": "d623a018-ee7e-4274-8a86-23dde7caa725",
+      "toUuid": "9ed635c4-f505-47c9-9bd7-10bcd1cfde00",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-002",
+      "type": "blocks",
+      "from": "TASK-001",
+      "to": "TASK-003",
+      "fromUuid": "d623a018-ee7e-4274-8a86-23dde7caa725",
+      "toUuid": "7c119ed2-bc0a-450e-b20b-2d35560f3478",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-003",
+      "type": "blocks",
+      "from": "TASK-005",
+      "to": "TASK-006",
+      "fromUuid": "08cdf9eb-9902-4525-be8d-a35f230063bd",
+      "toUuid": "20643247-2120-4bb4-94a0-0065f7e22bde",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-004",
+      "type": "blocks",
+      "from": "STORY-001",
+      "to": "TASK-007",
+      "fromUuid": "45932cdd-ee3a-4af7-9d8f-0678f76c2980",
+      "toUuid": "b093ffc0-dc80-45eb-92eb-ec44880db687",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-005",
+      "type": "blocks",
+      "from": "STORY-001",
+      "to": "TASK-008",
+      "fromUuid": "45932cdd-ee3a-4af7-9d8f-0678f76c2980",
+      "toUuid": "4ae4ae27-4883-4e9b-8d3d-d60883b4b867",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-006",
+      "type": "blocks",
+      "from": "STORY-001",
+      "to": "TASK-009",
+      "fromUuid": "45932cdd-ee3a-4af7-9d8f-0678f76c2980",
+      "toUuid": "18a638f3-b762-4594-a2e2-67528533767b",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-007",
+      "type": "blocks",
+      "from": "TASK-010",
+      "to": "TASK-012",
+      "fromUuid": "8145fb56-fa22-4ab6-8a19-ce712b148fbb",
+      "toUuid": "ad8ee202-5446-4c6a-a2c1-eb485b417f10",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-008",
+      "type": "blocks",
+      "from": "TASK-013",
+      "to": "TASK-014",
+      "fromUuid": "770ab2f3-0908-401c-a64b-2c0b1626f9ed",
+      "toUuid": "476cff3a-2b2d-4ce4-b1e1-af0d4265d8e9",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-009",
+      "type": "blocks",
+      "from": "TASK-014",
+      "to": "TASK-015",
+      "fromUuid": "476cff3a-2b2d-4ce4-b1e1-af0d4265d8e9",
+      "toUuid": "b38b5238-36d0-4e50-8fd3-27156d3f3513",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-010",
+      "type": "blocks",
+      "from": "TASK-022",
+      "to": "TASK-023",
+      "fromUuid": "9d75b8cc-fa51-46c5-be8d-93914924bd0d",
+      "toUuid": "071a9599-3a57-4b2a-8927-5a139ca22062",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-011",
+      "type": "blocks",
+      "from": "TASK-023",
+      "to": "TASK-024",
+      "fromUuid": "071a9599-3a57-4b2a-8927-5a139ca22062",
+      "toUuid": "d9a80908-5f60-4ac2-9309-03b64937b6e9",
+      "reason": "Prerequisite within the epic.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-012",
+      "type": "blocks",
+      "from": "TASK-004",
+      "to": "TASK-001",
+      "fromUuid": "07084746-5d05-4826-a42d-7e3ff3b21c8f",
+      "toUuid": "d623a018-ee7e-4274-8a86-23dde7caa725",
+      "reason": "Environments are provisioned from the module library.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-013",
+      "type": "blocks",
+      "from": "TASK-001",
+      "to": "STORY-001",
+      "fromUuid": "d623a018-ee7e-4274-8a86-23dde7caa725",
+      "toUuid": "45932cdd-ee3a-4af7-9d8f-0678f76c2980",
+      "reason": "Services deploy into the environments.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-014",
+      "type": "blocks",
+      "from": "STORY-001",
+      "to": "TASK-019",
+      "fromUuid": "45932cdd-ee3a-4af7-9d8f-0678f76c2980",
+      "toUuid": "6fd083b9-2a38-4893-8567-08c6b4420f78",
+      "reason": "Load tests need the flow implemented.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-015",
+      "type": "blocks",
+      "from": "TASK-005",
+      "to": "TASK-024",
+      "fromUuid": "08cdf9eb-9902-4525-be8d-a35f230063bd",
+      "toUuid": "d9a80908-5f60-4ac2-9309-03b64937b6e9",
+      "reason": "Releases go through the pipeline.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-016",
+      "type": "blocks",
+      "from": "TASK-015",
+      "to": "TASK-023",
+      "fromUuid": "b38b5238-36d0-4e50-8fd3-27156d3f3513",
+      "toUuid": "071a9599-3a57-4b2a-8927-5a139ca22062",
+      "reason": "Readiness requires alerting.",
+      "origin": "ai"
+    },
+    {
+      "id": "DEP-017",
+      "type": "blocks",
+      "from": "TASK-019",
+      "to": "TASK-024",
+      "fromUuid": "6fd083b9-2a38-4893-8567-08c6b4420f78",
+      "toUuid": "d9a80908-5f60-4ac2-9309-03b64937b6e9",
+      "reason": "Release requires passing load tests.",
+      "origin": "ai"
+    }
+  ],
+  "schedule": {
+    "basis": "List scheduling over blocking dependencies with per-role capacity (2 Backend Engineer, 1 Frontend Engineer, 1 DevOps Engineer, 1 SRE, 1 QA Engineer, 1 Tech Lead; 2-week sprints; 6 focused h/day; 80% utilization). Expected sprint allocation uses midpoint hours; the delivery range uses low and high estimates.",
+    "sprints": [
+      {
+        "number": 1,
+        "start": null,
+        "end": null,
+        "capacityHours": 336,
+        "plannedHours": 146,
+        "storyPoints": 42,
+        "items": [
+          "TASK-004",
+          "TASK-010",
+          "TASK-011",
+          "TASK-013",
+          "TASK-016",
+          "TASK-018",
+          "TASK-020",
+          "TASK-021",
+          "TASK-022"
+        ]
+      },
+      {
+        "number": 2,
+        "start": null,
+        "end": null,
+        "capacityHours": 336,
+        "plannedHours": 76,
+        "storyPoints": 19,
+        "items": [
+          "TASK-001",
+          "TASK-005",
+          "TASK-012",
+          "TASK-014",
+          "TASK-017"
+        ]
+      },
+      {
+        "number": 3,
+        "start": null,
+        "end": null,
+        "capacityHours": 336,
+        "plannedHours": 90,
+        "storyPoints": 23,
+        "items": [
+          "TASK-002",
+          "TASK-003",
+          "TASK-006",
+          "STORY-001",
+          "TASK-015"
+        ]
+      },
+      {
+        "number": 4,
+        "start": null,
+        "end": null,
+        "capacityHours": 336,
+        "plannedHours": 61,
+        "storyPoints": 17,
+        "items": [
+          "TASK-007",
+          "TASK-008",
+          "TASK-009",
+          "TASK-019",
+          "TASK-023"
+        ]
+      },
+      {
+        "number": 5,
+        "start": null,
+        "end": null,
+        "capacityHours": 336,
+        "plannedHours": 10,
+        "storyPoints": 3,
+        "items": [
+          "TASK-024"
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "id": "MS-1",
+        "name": "Environments ready",
+        "description": "Environments and pipelines can deploy every service.",
+        "epicRefs": [
+          "EPIC-001",
+          "EPIC-002"
+        ],
+        "sprint": 3,
+        "date": null
+      },
+      {
+        "id": "MS-2",
+        "name": "Core flows integrated",
+        "description": "Product capabilities work end to end in staging.",
+        "epicRefs": [
+          "EPIC-003"
+        ],
+        "sprint": 4,
+        "date": null
+      },
+      {
+        "id": "MS-3",
+        "name": "Production readiness",
+        "description": "Validation, security and operations complete.",
+        "epicRefs": [
+          "EPIC-005",
+          "EPIC-006",
+          "EPIC-007"
+        ],
+        "sprint": 4,
+        "date": null
+      },
+      {
+        "id": "MS-RELEASE",
+        "name": "Production release readiness",
+        "description": "Every planned work item is complete; production release can proceed through change management.",
+        "epicRefs": [
+          "EPIC-001",
+          "EPIC-002",
+          "EPIC-003",
+          "EPIC-004",
+          "EPIC-005",
+          "EPIC-006",
+          "EPIC-007",
+          "EPIC-008"
+        ],
+        "sprint": 5,
+        "date": null
+      }
+    ],
+    "criticalPath": {
+      "refs": [
+        "TASK-004",
+        "TASK-001",
+        "STORY-001",
+        "TASK-019",
+        "TASK-024"
+      ],
+      "hoursLow": 90,
+      "hoursHigh": 148
+    },
+    "delivery": {
+      "sprintsExpected": 5,
+      "sprintsLow": 5,
+      "sprintsHigh": 5,
+      "weeksLow": 10,
+      "weeksHigh": 10,
+      "startDate": null,
+      "endDateLow": null,
+      "endDateHigh": null,
+      "velocityCheck": null
+    },
+    "epicWindows": [
+      {
+        "ref": "EPIC-001",
+        "startSprint": 2,
+        "endSprint": 3
+      },
+      {
+        "ref": "EPIC-002",
+        "startSprint": 1,
+        "endSprint": 3
+      },
+      {
+        "ref": "EPIC-003",
+        "startSprint": 3,
+        "endSprint": 4
+      },
+      {
+        "ref": "EPIC-004",
+        "startSprint": 1,
+        "endSprint": 2
+      },
+      {
+        "ref": "EPIC-005",
+        "startSprint": 1,
+        "endSprint": 3
+      },
+      {
+        "ref": "EPIC-006",
+        "startSprint": 1,
+        "endSprint": 2
+      },
+      {
+        "ref": "EPIC-007",
+        "startSprint": 1,
+        "endSprint": 4
+      },
+      {
+        "ref": "EPIC-008",
+        "startSprint": 1,
+        "endSprint": 5
+      }
+    ],
+    "parallelEpics": [
+      [
+        "EPIC-001",
+        "EPIC-004"
+      ],
+      [
+        "EPIC-001",
+        "EPIC-005"
+      ],
+      [
+        "EPIC-001",
+        "EPIC-006"
+      ],
+      [
+        "EPIC-002",
+        "EPIC-004"
+      ],
+      [
+        "EPIC-002",
+        "EPIC-005"
+      ],
+      [
+        "EPIC-002",
+        "EPIC-006"
+      ],
+      [
+        "EPIC-003",
+        "EPIC-005"
+      ],
+      [
+        "EPIC-004",
+        "EPIC-005"
+      ],
+      [
+        "EPIC-004",
+        "EPIC-006"
+      ],
+      [
+        "EPIC-004",
+        "EPIC-007"
+      ],
+      [
+        "EPIC-004",
+        "EPIC-008"
+      ],
+      [
+        "EPIC-005",
+        "EPIC-006"
+      ],
+      [
+        "EPIC-005",
+        "EPIC-007"
+      ],
+      [
+        "EPIC-006",
+        "EPIC-007"
+      ],
+      [
+        "EPIC-006",
+        "EPIC-008"
+      ]
+    ],
+    "roleLoad": [
+      {
+        "role": "DevOps Engineer",
+        "hours": 151,
+        "capacityPerSprint": 48,
+        "utilization": 0.63
+      },
+      {
+        "role": "Backend Engineer",
+        "hours": 84,
+        "capacityPerSprint": 96,
+        "utilization": 0.18
+      },
+      {
+        "role": "SRE",
+        "hours": 74,
+        "capacityPerSprint": 48,
+        "utilization": 0.31
+      },
+      {
+        "role": "QA Engineer",
+        "hours": 51,
+        "capacityPerSprint": 48,
+        "utilization": 0.21
+      },
+      {
+        "role": "Tech Lead",
+        "hours": 23,
+        "capacityPerSprint": 48,
+        "utilization": 0.1
+      }
+    ],
+    "externalWaits": [
+      {
+        "ref": "TASK-003",
+        "days": 5,
+        "reason": "Certificate issuance and domain validation"
+      }
+    ],
+    "roleMapping": [],
+    "warnings": []
+  },
+  "summary": {
+    "counts": {
+      "initiative": 1,
+      "epic": 8,
+      "story": 1,
+      "task": 24,
+      "bug": 0,
+      "subtask": 8
+    },
+    "storyPoints": 104,
+    "hours": {
+      "low": 288,
+      "high": 478
+    },
+    "byRole": [
+      {
+        "role": "DevOps Engineer",
+        "hoursLow": 114,
+        "hoursHigh": 188,
+        "items": 12
+      },
+      {
+        "role": "Backend Engineer",
+        "hoursLow": 64,
+        "hoursHigh": 104,
+        "items": 6
+      },
+      {
+        "role": "SRE",
+        "hoursLow": 56,
+        "hoursHigh": 92,
+        "items": 6
+      },
+      {
+        "role": "QA Engineer",
+        "hoursLow": 38,
+        "hoursHigh": 64,
+        "items": 3
+      },
+      {
+        "role": "Tech Lead",
+        "hoursLow": 16,
+        "hoursHigh": 30,
+        "items": 3
+      }
+    ],
+    "byDomain": [
+      {
+        "domain": "ci-cd",
+        "items": 3,
+        "storyPoints": 18
+      },
+      {
+        "domain": "software-engineering",
+        "items": 4,
+        "storyPoints": 18
+      },
+      {
+        "domain": "quality",
+        "items": 3,
+        "storyPoints": 15
+      },
+      {
+        "domain": "cloud-infrastructure",
+        "items": 3,
+        "storyPoints": 12
+      },
+      {
+        "domain": "data",
+        "items": 3,
+        "storyPoints": 11
+      },
+      {
+        "domain": "observability",
+        "items": 3,
+        "storyPoints": 11
+      },
+      {
+        "domain": "security",
+        "items": 3,
+        "storyPoints": 11
+      },
+      {
+        "domain": "release",
+        "items": 3,
+        "storyPoints": 8
+      }
+    ],
+    "estimatedSprints": 5,
+    "note": "Engineering effort (hours) is summed once from estimated leaf items; story points are relative complexity at the story/task/bug level. Estimates are planning ranges, not commitments; elapsed delivery time depends on team capacity, dependencies and external waits."
+  },
+  "traceability": {
+    "requirements": [
+      {
+        "id": "FR-001",
+        "statement": "Employees request leave",
+        "priority": "must",
+        "items": [
+          "EPIC-003",
+          "STORY-001"
+        ]
+      }
+    ],
+    "uncovered": [
+      {
+        "id": "FR-002",
+        "statement": "Managers approve or reject requests",
+        "priority": "must"
+      },
+      {
+        "id": "NFR-001",
+        "statement": "Available during business hours",
+        "priority": "must"
+      },
+      {
+        "id": "SEC-001",
+        "statement": "Single sign-on with Entra ID",
+        "priority": "must"
+      }
+    ],
+    "engineeringPracticeItems": 23,
+    "discrepancies": [],
+    "removedInvalidReferences": 0,
+    "note": "Traceability links each item to approved requirements, architecture decisions, components or organizational constraints, or labels it as established engineering practice. Uncovered requirements are listed for review; this is not a guarantee of complete coverage."
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [
+      "3 must-have requirement(s) are not referenced by any work item: FR-002, NFR-001, SEC-001."
+    ]
+  },
+  "history": {
+    "idCounters": {
+      "INIT": 1,
+      "EPIC": 8,
+      "TASK": 24,
+      "SUB": 8,
+      "STORY": 1,
+      "DEP": 17
+    },
+    "retired": [],
+    "planningNotes": [
+      "Mock plan for offline verification."
+    ]
+  }
+}
